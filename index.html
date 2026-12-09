@@ -299,7 +299,7 @@
     <div data-page-node-id="lIffrL9DwOe3k11rBBsSpC" hidden id="monthPreview"></div>
   </section>
 
-<section class="card smart-card" id="instantCard"><h2>⚡ 智能截图识别 · 无需定时（上传即录入 V5）</h2><p class="hint">独立网页版：支持货拉拉订单列表、微信/支付宝支付长截图。增强版会对长图分段，并在识别不完整时自动尝试标准、稀疏文本及增强对比度三种识别方式；支持负号漏识别时按货拉拉商户记录提取候选，但会标记扣款方向待核对，不会擅自自动入账。不调用 WorkBuddy 定时任务。首次使用需联网加载中文识别模型；识别时请保持页面打开。财务数据保存在当前手机/浏览器，定期导出备份。</p><div class="instant-grid"><label>截图类型<select id="instantMode"><option value="auto">自动判断</option><option value="order">货拉拉订单列表</option><option value="payment">货拉拉支付账单</option></select></label><label>截图所属年份（默认当前年，可修改）<input id="instantYear" type="number" min="2000" max="2099" placeholder="例如 2026"></label><label>本批支付方式<select id="instantPay"><option value="">逐笔核对</option></select></label><label>本批报销方式<select id="instantReimb"><option value="">逐笔核对</option></select></label><label>本批费用类型<select id="instantType"><option value="">逐笔核对</option></select></label></div><label class="smart-drop" style="margin:10px 0">📸 上传截图 · 自动识别（可多选）<input id="instantInput" type="file" accept="image/*" multiple hidden></label><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="instantAuto" style="width:auto" checked>上传后自动录入明确扣款；缺少支付渠道、费用或报销信息时标为待补全。疑似重复或不明确的扣款需核对。</label><p class="hint" id="instantStatus" role="status">等待上传。此入口不启动 WorkBuddy 定时任务。</p><p id="instantSummary"></p><div id="instantResults"></div><div class="row"><button class="primary" type="button" id="instantSave" disabled>保存剩余待核对记录</button><button class="ghost" type="button" id="instantCheck" disabled>重新检查台账匹配</button></div><details style="margin-top:12px"><summary>识别原文 / 手动校正</summary><select id="instantSource"></select><textarea id="instantRaw" rows="6"></textarea><button class="ghost mini" id="instantReparse" type="button">重新提取</button></details></section>
+<section class="card smart-card" id="instantCard"><h2>⚡ 智能截图识别 · 上传即入账 V5.1</h2><p class="hint">上传后自动识别、查重并录入明确扣款。支付渠道、费用类型、报销归属不明时列为待补全。疑似重复或扣款不明确时才需要核对。不需要定时任务；首次需联网加载识别模型。</p><details style="margin-bottom:8px"><summary>可选设置（年份、渠道、费用及报销）</summary><div class="instant-grid"><label>截图类型<select id="instantMode"><option value="auto">自动判断</option><option value="order">货拉拉订单列表</option><option value="payment">货拉拉支付账单</option></select></label><label>截图所属年份（默认当前年，可修改）<input id="instantYear" type="number" min="2000" max="2099" placeholder="例如 2026"></label><label>本批支付方式<select id="instantPay"><option value="">逐笔核对</option></select></label><label>本批报销方式<select id="instantReimb"><option value="">逐笔核对</option></select></label><label>本批费用类型<select id="instantType"><option value="">逐笔核对</option></select></label></div></details><label class="smart-drop" style="margin:10px 0">📸 上传截图 · 自动识别（可多选）<input id="instantInput" type="file" accept="image/*" multiple hidden></label><input type="checkbox" id="instantAuto" checked hidden><p class="hint" id="instantStatus" role="status">等待上传。此入口不启动 WorkBuddy 定时任务。</p><p id="instantSummary"></p><details id="instantExceptions" hidden><summary id="instantExceptionTitle">异常待核对（按需展开）</summary><div id="instantResults"></div><div class="row"><button class="primary" type="button" id="instantSave" disabled>保存剩余待核对记录</button><button class="ghost" type="button" id="instantCheck" disabled>重新检查台账匹配</button></div></details><details style="margin-top:12px"><summary>识别原文 / 手动校正</summary><select id="instantSource"></select><textarea id="instantRaw" rows="6"></textarea><button class="ghost mini" id="instantReparse" type="button">重新提取</button></details></section>
   <section data-page-node-id="jwQfq1MuVe0pVhtQmqi06c" class="card smart-card" id="smartCard" style="display:none">
     <h2 data-page-node-id="ZLydGp1n9vJBAM49iwCRmC"><!--pnid:eQXGuVuHq6onm4T70nAjcI-->🕘 原定时识别队列（备用） <span data-page-node-id="BfmSi8rcDe2TPvemexNnFp" class="smart-badge"><!--pnid:RZdD1cJCMCIHbuioYW3QqF-->截图自动识别</span></h2>
     <p data-page-node-id="cT4j8rQ6PNdbOZjjFvGtil" class="hint" style="margin:0 0 12px"><!--pnid:pPjoUdaHF72vrEPfTsKHBc-->单张扣款截图上传后系统自动识别录入（每 5 分钟检查一次队列，通常 1~5 分钟内完成）；<b data-page-node-id="ZHl0dZ7SbxZAbGHpCLgSP4"><!--pnid:Me16J7oY8pgOVDAkRxwbtU-->整月账单长截图请直接发到对话</b><!--pnid:uSrPdJqZyRaZS6Ntjm6dyq-->，由AI逐笔识别录入。</p>
@@ -519,7 +519,7 @@
     '支付方式':['微信支付','支付宝','花呗','银行卡','现金','其他'],
     '是否报销':['报销','自付'],
     '车型':['小型车','微面','微面-快车','小面-快车','中面-快车','大面-快车','小货车-快车','中货车-快车','大货车-快车','面包车','厢式货车'],
-    '对账状态':['待发财务','已发财务','已核对']
+    '对账状态':['待发财务','已发财务','已核对','待补全']
   };
   function openDB(){return new Promise(function(resolve,reject){if(!window.indexedDB){reject(new Error('当前浏览器不支持本地数据库'));return;}var req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=function(){var d=req.result;if(!d.objectStoreNames.contains('records'))d.createObjectStore('records',{keyPath:'_id'});};req.onsuccess=function(){resolve(req.result);};req.onerror=function(){reject(req.error||new Error('打开本地数据库失败'));};});}
   function id(){return 'local_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,10);}
@@ -727,7 +727,7 @@
       if(!groups[k]){groups[k]={key:k,items:[],reimb:0,self:0,total:0,date:r['支付日期'],from:r['起点'],to:r['终点'],car:otext('车型',r['车型'])};order.push(k);}
       var g=groups[k],a=Number(r['金额'])||0;
       g.items.push(r);g.total+=a;
-      if(otext('是否报销',r['是否报销'])==='报销')g.reimb+=a;else g.self+=a;
+      if(otext('是否报销',r['是否报销'])==='报销')g.reimb+=a;else if(otext('是否报销',r['是否报销'])==='自付')g.self+=a;
     });
     var list=order.map(function(k){return groups[k];});
     var sum={orders:list.length,count:rows.length,total:0,reimb:0,self:0};
@@ -894,21 +894,21 @@
   function buildStyledXls(period,data){
     var out=[];
     out.push('<Row ss:Height="40"><Cell ss:MergeAcross="10" ss:StyleID="title"><Data ss:Type="String">🚚 货拉拉财务对账表 · '+xesc(period)+'（按'+periodLabel()+'整理）</Data></Cell></Row>');
-    out.push('<Row ss:Height="26"><Cell ss:MergeAcross="10" ss:StyleID="subtitle"><Data ss:Type="String">共 '+data.sum.orders+' 个订单 / '+data.sum.count+' 笔明细　|　可报销 ¥'+money(data.sum.reimb)+'　|　自付 ¥'+money(data.sum.self)+'　|　总支出 ¥'+money(data.sum.total)+'</Data></Cell></Row>');
+    out.push('<Row ss:Height="26"><Cell ss:MergeAcross="10" ss:StyleID="subtitle"><Data ss:Type="String">共 '+data.sum.orders+' 个订单 / '+data.sum.count+' 笔明细　|　可报销 ¥'+money(data.sum.reimb)+'　|　自付 ¥'+money(data.sum.self)+'　|　待确认归属 ¥'+money(data.sum.total-data.sum.reimb-data.sum.self)+'　|　总支出 ¥'+money(data.sum.total)+'</Data></Cell></Row>');
     out.push('<Row ss:Height="30">'+XLS_HEADERS.map(function(h){return xcell(h,'header');}).join('')+'</Row>');
     var ri=0;
     data.list.forEach(function(g){
       g.items.forEach(function(r){
         var z=ri%2,d='d'+z,m='m'+z;
         var rb=otext('是否报销',r['是否报销']);
-        var rbStyle=(rb==='报销')?('reimb'+z):('self'+z);
+        var rbStyle=(rb==='报销')?('reimb'+z):rb==='自付'?('self'+z):d;
         var st=otext('对账状态',r['对账状态']);
         var stStyle={'待发财务':'stPend','已发财务':'stSent','已核对':'stDone'}[st]||d;
         var cells=[
           xcell(r['订单号']||'',d), xcell((r['支付日期']||'').slice(0,10),d),
           xcell(r['起点']||'',d), xcell(r['终点']||'',d), xcell(otext('车型',r['车型']),d),
           xcell(otext('费用类型',r['费用类型']),d), xcell(money(r['金额']),m,'Number'),
-          xcell(otext('支付方式',r['支付方式']),d), xcell(rb,rbStyle), xcell(st,stStyle), xcell(r['备注']||'',d)
+          xcell(otext('支付方式',r['支付方式']),d), xcell(rb||'待补全',rbStyle), xcell(st,stStyle), xcell(r['备注']||'',d)
         ];
         out.push('<Row ss:Height="24">'+cells.join('')+'</Row>');ri++;
       });
@@ -1058,14 +1058,14 @@
     // 实时总账：基于当前筛选出的记录自动计算
     (function(){
       var total=0,reimb=0,selfp=0;
-      shown.forEach(function(r){var a=Number(r['金额'])||0;total+=a;if(otext('是否报销',r['是否报销'])==='报销')reimb+=a;else selfp+=a;});
+      shown.forEach(function(r){var a=Number(r['金额'])||0;total+=a;if(otext('是否报销',r['是否报销'])==='报销')reimb+=a;else if(otext('是否报销',r['是否报销'])==='自付')selfp+=a;});
       document.getElementById('fsOrders').textContent=order.length;
       document.getElementById('fsCount').textContent=shown.length;
       document.getElementById('fsTotal').textContent='¥'+money(total);
       document.getElementById('fsReimb').textContent='¥'+money(reimb);
       document.getElementById('fsSelf').textContent='¥'+money(selfp);
       var scope=filterDay?filterDay:(filterMonth?filterMonth:'全部记录');
-      document.getElementById('fsTitle').textContent='📊 '+scope+' 总账（'+order.length+' 单 / '+shown.length+' 笔，随筛选自动更新）';
+      document.getElementById('fsTitle').textContent='📊 '+scope+' 总账（'+order.length+' 单 / '+shown.length+' 笔）'+(total-reimb-selfp>0.001?' · 待确认归属 ¥'+money(total-reimb-selfp):'');
     })();
     listEl.innerHTML='';
     if(!order.length){var e=document.createElement('div');e.className='empty';e.textContent='暂无记录（可尝试清除筛选），或先在上方记一笔支付';listEl.appendChild(e);return;}
@@ -1088,7 +1088,7 @@
       var total=items.reduce(function(a,r){return a+(Number(r['金额'])||0);},0);
       var reb=items.reduce(function(a,r){return a+(otext('是否报销',r['是否报销'])==='报销'?(Number(r['金额'])||0):0);},0);
       var ttl=document.createElement('span');ttl.className='cg-t';
-      ttl.textContent=k+' · '+(first['支付日期']||'').slice(5)+' · '+(first['起点']||'')+'→'+(first['终点']||'')+(total-reb>0.001?(' · 自付¥'+money(total-reb)):'');
+      ttl.textContent=k+' · '+(first['支付日期']||'').slice(5)+' · '+(first['起点']||'')+'→'+(first['终点']||'')+(items.some(r=>!otext('是否报销',r['是否报销']))?' · 有待补全记录':(total-reb>0.001?(' · 自付¥'+money(total-reb)):''));
       ttl.title=(first['支付日期']||'')+' · '+(first['起点']||'')+' → '+(first['终点']||'')+(first['车型']?(' · '+otext('车型',first['车型'])):'');
       mark(ttl);gh.appendChild(ttl);
       var amt=document.createElement('b');amt.className='cg-a';amt.textContent='¥'+money(reb);amt.title='该订单可报销金额（'+items.length+'笔支付）';mark(amt);gh.appendChild(amt);
@@ -1106,19 +1106,19 @@
         var p=document.createElement('div');p.className='cg-p';
         var l=document.createElement('div');l.className='cg-l';
         var ft=otext('费用类型',r['费用类型']);
-        var tag1=document.createElement('span');tag1.className='tag '+(ft==='车费'?'chefei':ft==='加价'?'jiajia':'gaosu');tag1.textContent=ft;l.appendChild(tag1);
+        var tag1=document.createElement('span');tag1.className='tag '+(ft==='车费'?'chefei':ft==='加价'?'jiajia':'gaosu');tag1.textContent=ft||'费用待补全';l.appendChild(tag1);
         var tx=document.createElement('b');tx.textContent='¥'+money(r['金额']);mark(tx);l.appendChild(tx);
         var meta=document.createElement('span');meta.className='meta';
         meta.textContent=otext('支付方式',r['支付方式'])+(r['备注']?(' · '+r['备注']):'');mark(meta);l.appendChild(meta);
         var rt=otext('是否报销',r['是否报销']);
-        var tag2=document.createElement('span');tag2.className='tag '+(rt==='自付'?'self':'reimb');tag2.textContent=rt;l.appendChild(tag2);
+        var tag2=document.createElement('span');tag2.className='tag '+(rt==='自付'?'self':'reimb');tag2.textContent=rt||'报销待补全';l.appendChild(tag2);
         p.appendChild(l);
 
         // 状态切换下拉
         var stt=otext('对账状态',r['对账状态']);
         var wrap=document.createElement('div');wrap.className='st-wrap';
         var st=document.createElement('button');st.type='button';
-        st.className='pill '+(stt==='待发财务'?'pending':stt==='已发财务'?'sent':'done')+' st-trigger';
+        st.className='pill '+((stt==='待发财务'||stt==='待补全')?'pending':stt==='已发财务'?'sent':'done')+' st-trigger';
         st.textContent=(stt||'待发财务')+' ▾';st.title='点击切换状态';mark(st);
         var menu=document.createElement('div');menu.className='st-menu';menu.hidden=true;
         ['待发财务','已发财务','已核对'].forEach(function(label){
@@ -1153,7 +1153,7 @@
   }
 
   function setStatus(id,text){
-    if(!id||!oid('对账状态',text))return;
+    if(!id||!oid('对账状态',text))return;var target=allRows.find(r=>r._id===id);if(target&&otext('对账状态',target['对账状态'])==='待补全'){toast('请先编辑补全支付渠道、费用及报销');return;}
     toast('正在切换为「'+text+'」…');
     db.updateRecord({databaseId:DATABASE_ID,recordId:id,properties:{'对账状态':{select:oid('对账状态',text)}}})
       .then(function(){toast('已切换为「'+text+'」');loadStats();loadAll(function(rows){allRows=rows;render(rows);fillMonths(rows);});})
@@ -1168,7 +1168,7 @@
     // 用现有 OPTS 填充各下拉
     var map=[['eType','费用类型'],['ePay','支付方式'],['eReimb','是否报销'],['eCar','车型'],['eStatus','对账状态']];
     map.forEach(function(pair){
-      var sel=document.getElementById(pair[0]);sel.innerHTML='';
+      var sel=document.getElementById(pair[0]);sel.innerHTML='';if(pair[0]!=='eStatus')sel.appendChild(new Option('待补全 / 未知',''));
       Object.keys(OPTS[pair[1]]||{}).forEach(function(t){var o=document.createElement('option');o.value=OPTS[pair[1]][t];o.textContent=t;sel.appendChild(o);});
     });
   }
@@ -1221,7 +1221,7 @@
     p['订单号']={text:document.getElementById('eOrder').value.trim()};
     p['起点']={text:document.getElementById('eFrom').value.trim()};
     p['终点']={text:document.getElementById('eTo').value.trim()};
-    p['备注']={text:document.getElementById('eNote').value.trim()};
+    if(!p['费用类型'].select||!p['支付方式'].select||!p['是否报销'].select){p['对账状态']={select:oid('对账状态','待补全')};p['是否报销']={select:''};}else if(p['对账状态'].select===oid('对账状态','待补全')){p['对账状态']={select:oid('对账状态','待发财务')};}p['备注']={text:(p['对账状态'].select===oid('对账状态','待补全')?'[截图待补全] ':'')+document.getElementById('eNote').value.trim()};
     var btn=this;btn.disabled=true;btn.textContent='保存中…';
     db.updateRecord({databaseId:DATABASE_ID,recordId:editingId,properties:p})
       .then(function(){btn.disabled=false;btn.textContent='保存修改';closeEdit();reloadAll('已保存修改');})
@@ -1815,7 +1815,7 @@
   function knownTime(x){var m=String(x['备注']||'').match(/(?:支付|订单)时间\s*(\d{2}:\d{2})/);return m?m[1]:'';}
   function sameKnownPayment(r,x){return r.date===String(x['支付日期']||'').slice(0,10)&&r.time&&r.time===knownTime(x);}
   function candidateText(x){return String(x['支付日期']||'')+' ¥'+money(x['金额'])+' · '+(otext('支付方式',x['支付方式'])||'渠道待核')+' · '+(x['订单号']||'无单号')+' · '+(x['备注']||'');}
-  function instantRender(){var host=$i('instantResults');host.replaceChildren();var active=instantRows.filter(r=>!r.mergedInto),pending=active.filter(r=>!r.saved);$i('instantSummary').textContent=active.length?'识别 '+active.length+' 笔候选（含待匹配）；未保存合计 ¥'+(pending.reduce((a,r)=>a+(cents(r.amount)||0),0)/100).toFixed(2):'';
+  function instantRender(){var host=$i('instantResults');host.replaceChildren();var active=instantRows.filter(r=>!r.mergedInto),pending=active.filter(r=>!r.saved);var saved=active.filter(r=>r.saved&&!r.skipped),skipped=active.filter(r=>r.skipped);$i('instantSummary').textContent=active.length?'已录入 '+saved.length+' 笔 / ¥'+(saved.reduce((a,r)=>a+(cents(r.amount)||0),0)/100).toFixed(2)+'；已跳过 '+skipped.length+' 笔重复；异常 '+pending.length+' 笔':'';$i('instantExceptions').hidden=!pending.length;$i('instantExceptionTitle').textContent='异常待核对 '+pending.length+' 笔（按需展开）';
     ['instantInput','instantYear','instantPay','instantReimb','instantType','instantMode','instantAuto','instantReparse','instantSource'].forEach(id=>$i(id).disabled=instantBusy);
     pending.forEach(function(r,n){var box=document.createElement('div');box.className='instant-order';var title=document.createElement('b');title.textContent='第 '+(n+1)+' 笔 · '+({order:'订单截图',payment:'支付截图',merged:'已匹配订单+支付'}[r.kind])+' · '+(r.saved?'已处理':r.time||'时间待核对');box.appendChild(title);
       var g=document.createElement('div');g.className='instant-grid';box.appendChild(g);
@@ -1831,11 +1831,11 @@
     });$i('instantSave').disabled=instantBusy||!pending.length;$i('instantCheck').disabled=instantBusy||!pending.length;
   }
   function instantValid(r){return validDate(r.date)&&Number.isFinite(Number(r.amount))&&Number(r.amount)>0;}
-  function instantIncomplete(r){return !oid('费用类型',r.type)||!oid('支付方式',r.pay)||!oid('是否报销',r.reimb)||minute(r.time)===null;}
+  function instantIncomplete(r){return !oid('费用类型',r.type)||!oid('支付方式',r.pay)||!oid('是否报销',r.reimb)||minute(r.time)===null||(r.type==='高速费'&&r.reimb!=='自付');}
   function instantAutoEligible(r){return r.kind==='payment'&&!r.dateUncertain&&r.merchantCertain&&r.debitCertain&&!r.amountUncertain&&minute(r.time)!==null;}
-  function propsFor(r,imgs){var p={'支付日期':{date:r.date},'金额':{number:Number(r.amount)},'对账状态':{select:oid('对账状态','待发财务')},'备注':{text:(instantIncomplete(r)?'[截图待补全] ':'')+'[即时截图识别/'+r.kind+'] '+(r.kind==='order'?'订单':'支付')+'时间 '+(r.time||'待核对')+'；'+(r.note||'')},'凭证':{image:{images:imgs}}};[['费用类型',r.type],['支付方式',r.pay],['是否报销',r.reimb]].forEach(function(x){if(oid(x[0],x[1]))p[x[0]]={select:oid(x[0],x[1])};});if(r.from)p['起点']={text:r.from};if(r.to)p['终点']={text:r.to};if(r.order)p['订单号']={text:r.order};if(r.car&&oid('车型',r.car))p['车型']={select:oid('车型',r.car)};return p;}
+  function propsFor(r,imgs){var p={'支付日期':{date:r.date},'金额':{number:Number(r.amount)},'对账状态':{select:oid('对账状态',instantIncomplete(r)?'待补全':'待发财务')},'备注':{text:(instantIncomplete(r)?'[截图待补全] ':'')+'[即时截图识别/'+r.kind+'] '+(r.kind==='order'?'订单':'支付')+'时间 '+(r.time||'待核对')+'；'+(r.note||'')},'凭证':{image:{images:imgs}}};[['费用类型',r.type],['支付方式',r.pay],['是否报销',r.reimb]].forEach(function(x){if(oid(x[0],x[1]))p[x[0]]={select:oid(x[0],x[1])};});if(instantIncomplete(r))delete p['是否报销'];if(r.from)p['起点']={text:r.from};if(r.to)p['终点']={text:r.to};if(r.order)p['订单号']={text:r.order};if(r.car&&oid('车型',r.car))p['车型']={select:oid('车型',r.car)};return p;}
   async function uploadImages(r,cache){var out=[];for(var f of r.files){if(!cache.has(f))cache.set(f,await fileToImage(f));out.push(cache.get(f));}return out;}
-  async function instantSave(auto){if(instantBusy)return;instantBusy=true;instantRender();var count=0;try{var old=await instantStrictRows(),images=new Map();instantOld=old;for(var r of instantRows){if(r.saved||r.mergedInto)continue;r.error='';if(!instantValid(r)){r.error='日期或金额不完整，请核对';continue;}if(auto&&!instantAutoEligible(r)){r.error='扣款方向、商户、时间或金额需核对，暂不自动入账';continue;}if(!auto&&!r.verified){r.error='请核对实际扣款后勾选确认';continue;}if(batchPairs(r).length){r.error='存在同批疑似匹配订单，先核对合并；避免重复入账';continue;}var candidates=ledgerCandidates(r,old);if(candidates.length&&(auto||!r.distinct||!r.verified||candidates.some(x=>sameKnownPayment(r,x)))){r.error='存在同日同金额/同单号同金额记录；先核对，必要时补充凭证，不重复写入';continue;}try{var imgs=await uploadImages(r,images),p=propsFor(r,imgs);await db.addRecord({databaseId:DATABASE_ID,properties:p});r.saved=true;count++;old.push({'支付日期':r.date,'金额':Number(r.amount),'订单号':r.order,'备注':p['备注'].text});}catch(e){r.error='写入未确认，请先检查原台账再重试：'+e.message;break;}}instantStatus('已保存 '+count+' 笔；仍有 '+instantRows.filter(r=>!r.saved&&!r.mergedInto).length+' 笔候选待核对。');reloadAll('');}catch(e){instantStatus('查重或保存失败，未继续写入：'+e.message);}finally{instantBusy=false;instantRender();}}
+  async function instantSave(auto){if(instantBusy)return;instantBusy=true;instantRender();var count=0;try{var old=await instantStrictRows(),images=new Map();instantOld=old;for(var r of instantRows){if(r.saved||r.mergedInto)continue;r.error='';if(!instantValid(r)){r.error='日期或金额不完整，请核对';continue;}if(auto&&!instantAutoEligible(r)){r.error='扣款方向、商户、时间或金额需核对，暂不自动入账';continue;}if(!auto&&!r.verified){r.error='请核对实际扣款后勾选确认';continue;}if(batchPairs(r).length&&r.kind!=='payment'){r.error='存在同批疑似匹配订单，先核对合并；避免重复入账';continue;}var candidates=ledgerCandidates(r,old);if(auto&&r.kind==='payment'&&candidates.length===1&&sameKnownPayment(r,candidates[0])&&String(candidates[0]['备注']||'').includes('[即时截图识别/payment]')){r.saved=true;r.skipped=true;continue;}if(candidates.length&&(auto||!r.distinct||!r.verified||candidates.some(x=>sameKnownPayment(r,x)))){r.error='存在同日同金额/同单号同金额记录；先核对，必要时补充凭证，不重复写入';continue;}try{var imgs=await uploadImages(r,images),p=propsFor(r,imgs);await db.addRecord({databaseId:DATABASE_ID,properties:p});r.saved=true;count++;old.push({'支付日期':r.date,'金额':Number(r.amount),'订单号':r.order,'备注':p['备注'].text});}catch(e){r.error='写入未确认，请先检查原台账再重试：'+e.message;break;}}instantStatus('已保存 '+count+' 笔；仍有 '+instantRows.filter(r=>!r.saved&&!r.mergedInto).length+' 笔候选待核对。');reloadAll('');}catch(e){instantStatus('查重或保存失败，未继续写入：'+e.message);}finally{instantBusy=false;instantRender();}}
   async function instantAttach(r,x){if(instantBusy||r.saved||!r.verified||!confirm('确定是同一笔实际支付？只补充凭证及空白资料，不修改原金额、日期、报销状态。')){if(!r.verified)instantStatus('请先勾选原图核对');return;}instantBusy=true;instantRender();try{var fresh=await instantStrictRows(),id=x._id||x.id,old=fresh.find(a=>(a._id||a.id)===id);if(!id||!old||!ledgerCandidates(r,[old]).length)throw new Error('台账已变化，请重新查重');var imgs=await uploadImages(r,new Map()),prior=Array.isArray(old['凭证'])?old['凭证']:[];if(old['凭证']&&!Array.isArray(old['凭证']))throw new Error('原凭证格式不明确，停止合并以保护原图');var combined=prior.map(a=>({title:a.title||'原凭证',imageUrl:a.imageUrl}));if(combined.some(a=>!a.imageUrl))throw new Error('原凭证链接缺失，停止合并');imgs.forEach(a=>{if(!combined.some(b=>b.imageUrl===a.imageUrl))combined.push(a);});var p={'凭证':{image:{images:combined}},'备注':{text:(old['备注']||'')+'；[补充截图] '+r.kind+' '+r.time+'；'+(r.note||'')}};[['起点','from'],['终点','to'],['订单号','order']].forEach(pair=>{if(!old[pair[0]]&&r[pair[1]])p[pair[0]]={text:r[pair[1]]};});if(!old['车型']&&oid('车型',r.car))p['车型']={select:oid('车型',r.car)};await db.updateRecord({databaseId:DATABASE_ID,recordId:id,properties:p});r.saved=true;instantOld=await instantStrictRows();instantStatus('已补充原台账凭证，没有新增金额。');reloadAll('');}catch(e){instantStatus('凭证补充未确认：'+e.message);}finally{instantBusy=false;instantRender();}}
   async function instantCheck(){if(instantBusy)return;instantBusy=true;instantRender();try{instantOld=await instantStrictRows();instantStatus('已检查原台账。疑似同一笔记录可核对后补充凭证。');}catch(e){instantStatus('查重失败：'+e.message);}finally{instantBusy=false;instantRender();}}
   $i('instantSave').onclick=()=>instantSave(false);$i('instantCheck').onclick=instantCheck;
@@ -1871,7 +1871,7 @@
       else report.push(f.name+'：识别 '+n+' 笔候选（请逐笔核对原图，确认后再保存）');
     }catch(e){report.push(f.name+'：识别失败/部分完成 '+e.message);}}
     try{instantOld=await instantStrictRows();}catch(e){report.push('台账查重失败，禁止自动保存：'+e.message);}
-  }catch(e){report.push(e.message||String(e));}finally{if(instantWorker){try{await instantWorker.terminate();}catch(e){}instantWorker=null;}instantBusy=false;instantRender();instantStatus(report.join('；')||'未识别到记录');}if($i('instantAuto').checked&&instantRows.length)await instantSave(true);});
+  }catch(e){report.push(e.message||String(e));}finally{if(instantWorker){try{await instantWorker.terminate();}catch(e){}instantWorker=null;}instantBusy=false;instantRender();instantStatus(report.join('；')||'未识别到记录');}if(instantRows.length)await instantSave(true);});
   $i('instantReparse').onclick=function(){if(instantBusy||!instantFiles.length)return;var x=instantFiles[Number($i('instantSource').value)];if(!x)return;var f=x.file;if(instantRows.some(r=>r.files.includes(f)&&(r.saved||r.mergedInto||r.kind==='merged'))){instantStatus('此图已合并或部分入账，禁止重解析；请核对现有候选');return;}instantRows=instantRows.filter(r=>r.file!==f);x.text=$i('instantRaw').value;var n=instantAddRows(x.text,f,$i('instantMode').value);instantRender();instantStatus('从校正文字提取 '+n+' 笔。请核对。');};
 
   // Backup / restore for the standalone local ledger.
