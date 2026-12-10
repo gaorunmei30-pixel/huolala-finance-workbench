@@ -331,7 +331,7 @@
     <div data-page-node-id="lIffrL9DwOe3k11rBBsSpC" hidden id="monthPreview"></div>
   </section>
 
-<section class="card smart-card" id="instantCard"><h2>⚡ 智能截图识别 · 先核对再入账 V8.1</h2><p class="hint">上传支付截图、长截图或订单，先识别并预览，确认后才录入。缺少的信息留空；日期、金额不明确或疑似重复时单独核对。退款、收入和未完成支付不计入支出。无需定时任务。</p><details style="margin-bottom:8px"><summary>可选设置（年份、渠道、费用及报销）</summary><div class="instant-grid"><label>截图类型<select id="instantMode"><option value="auto">自动判断</option><option value="order">货拉拉订单列表</option><option value="payment">通用支付账单</option></select></label><label>截图所属年份（默认当前年，可修改）<input id="instantYear" type="number" min="2000" max="2099" placeholder="例如 2026"></label><label>本批支付方式<select id="instantPay"><option value="">逐笔核对</option></select></label><label>本批报销方式<select id="instantReimb"><option value="">逐笔核对</option></select></label><label>本批费用类型<select id="instantType"><option value="">逐笔核对</option></select></label></div></details><label class="smart-drop" style="margin:10px 0">📸 上传截图 · 自动识别（可多选）<input id="instantInput" type="file" accept="image/*" multiple hidden></label><input type="checkbox" id="instantAuto" hidden><p class="hint" id="instantStatus" role="status">等待上传。此入口不启动 WorkBuddy 定时任务。</p><p id="instantSummary"></p><div id="instantBatchBar" hidden style="margin:10px 0"><p class="hint" id="instantBatchHint"></p><button class="primary" type="button" id="instantBatchVerify" disabled style="width:100%;margin:4px 0">一键批量核对并录入</button><details open style="margin:8px 0"><summary>本次待确认账单明细</summary><div id="instantBatchPreview" style="font-size:13px;line-height:1.8;white-space:pre-wrap"></div></details></div><details id="instantExceptions" hidden><summary id="instantExceptionTitle">异常待核对（按需展开）</summary><div id="instantResults"></div><div class="row"><button class="primary" type="button" id="instantSave" disabled>保存剩余待核对记录</button><button class="ghost" type="button" id="instantCheck" disabled>重新检查台账匹配</button></div></details><details style="margin-top:12px"><summary>识别原文 / 手动校正</summary><select id="instantSource"></select><textarea id="instantRaw" rows="6"></textarea><button class="ghost mini" id="instantReparse" type="button">重新提取</button><button class="ghost mini" type="button" id="instantManualCandidate">从当前截图补充一笔</button></details></section>
+<section class="card smart-card" id="instantCard"><h2>⚡ 智能截图识别 · 先核对再入账 V8.2</h2><p class="hint">上传支付截图、长截图或订单，先识别并预览，确认后才录入。缺少的信息留空；日期、金额不明确或疑似重复时单独核对。退款、收入和未完成支付不计入支出。无需定时任务。</p><details style="margin-bottom:8px"><summary>可选设置（年份、渠道、费用及报销）</summary><div class="instant-grid"><label>截图类型<select id="instantMode"><option value="auto">自动判断</option><option value="order">货拉拉订单列表</option><option value="payment">通用支付账单</option></select></label><label>截图所属年份（默认当前年，可修改）<input id="instantYear" type="number" min="2000" max="2099" placeholder="例如 2026"></label><label>本批支付方式<select id="instantPay"><option value="">逐笔核对</option></select></label><label>本批报销方式<select id="instantReimb"><option value="">逐笔核对</option></select></label><label>本批费用类型<select id="instantType"><option value="">逐笔核对</option></select></label></div></details><label class="smart-drop" style="margin:10px 0">📸 上传截图 · 自动识别（支持多选）<input id="instantInput" type="file" accept="image/*" multiple hidden></label><div class="row" style="margin:8px 0;align-items:center"><button class="soft mini" id="instantAddMore" type="button">＋继续添加截图</button><span class="hint">如果手机相册一次只能选一张，可反复添加；识别结果会累积，最后统一核对、批量录入。</span></div><input type="checkbox" id="instantAuto" hidden><p class="hint" id="instantStatus" role="status">等待上传。此入口不启动 WorkBuddy 定时任务。</p><p id="instantSummary"></p><div id="instantBatchBar" hidden style="margin:10px 0"><p class="hint" id="instantBatchHint"></p><button class="primary" type="button" id="instantBatchVerify" disabled style="width:100%;margin:4px 0">一键批量核对并录入</button><details open style="margin:8px 0"><summary>本次待确认账单明细</summary><div id="instantBatchPreview" style="font-size:13px;line-height:1.8;white-space:pre-wrap"></div></details></div><details id="instantExceptions" hidden><summary id="instantExceptionTitle">异常待核对（按需展开）</summary><div id="instantResults"></div><div class="row"><button class="primary" type="button" id="instantSave" disabled>保存剩余待核对记录</button><button class="ghost" type="button" id="instantCheck" disabled>重新检查台账匹配</button></div></details><details style="margin-top:12px"><summary>识别原文 / 手动校正</summary><select id="instantSource"></select><textarea id="instantRaw" rows="6"></textarea><button class="ghost mini" id="instantReparse" type="button">重新提取</button><button class="ghost mini" type="button" id="instantManualCandidate">从当前截图补充一笔</button></details></section>
   <section data-page-node-id="jwQfq1MuVe0pVhtQmqi06c" class="card smart-card" id="smartCard" style="display:none">
     <h2 data-page-node-id="ZLydGp1n9vJBAM49iwCRmC"><!--pnid:eQXGuVuHq6onm4T70nAjcI-->🕘 原定时识别队列（备用） <span data-page-node-id="BfmSi8rcDe2TPvemexNnFp" class="smart-badge"><!--pnid:RZdD1cJCMCIHbuioYW3QqF-->截图自动识别</span></h2>
     <p data-page-node-id="cT4j8rQ6PNdbOZjjFvGtil" class="hint" style="margin:0 0 12px"><!--pnid:pPjoUdaHF72vrEPfTsKHBc-->单张扣款截图上传后系统自动识别录入（每 5 分钟检查一次队列，通常 1~5 分钟内完成）；<b data-page-node-id="ZHl0dZ7SbxZAbGHpCLgSP4"><!--pnid:Me16J7oY8pgOVDAkRxwbtU-->整月账单长截图请直接发到对话</b><!--pnid:uSrPdJqZyRaZS6Ntjm6dyq-->，由AI逐笔识别录入。</p>
@@ -522,7 +522,7 @@
 <div data-page-node-id="6PNSH1ydhD85AXGTUPKRU6" class="modal-mask" hidden id="exportMask">
   <div data-page-node-id="63kQvKgcr9cCIIR4OWt1jV" class="modal" style="max-width:560px">
     <h3 data-page-node-id="hTEfCXcWmq5Mc0cch4hcKL" id="exportTitle"><!--pnid:147x6Gz4mXtQ1kCk0mlKEP-->表格已生成</h3>
-    <p data-page-node-id="S1L1dk9snw9bicPZBydXdz" class="hint" id="exportHint" style="margin:8px 0 12px"><!--pnid:rqlAMRKUHHG5MxUTt2LkHv-->下载 .xls 美化表格（带颜色/边框/列宽，WPS 可直接打开）；若下载没反应，可复制下方内容粘贴到 WPS。</p>
+    <p data-page-node-id="S1L1dk9snw9bicPZBydXdz" class="hint" id="exportHint" style="margin:8px 0 12px"><!--pnid:rqlAMRKUHHG5MxUTt2LkHv-->下载真正的 .xlsx Excel 文件（带颜色、边框、列宽和金额格式）；若下载没反应，可复制下方内容粘贴到 WPS。</p>
     <div data-page-node-id="4MO0jU5S90mRI6zgZKHxAQ" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px">
       <button data-page-node-id="ybF4m1Rmp5nYzt26vpDhMB" class="primary" id="exportDownload" type="button"><!--pnid:eb2HiehalFTeWc61Y7titP-->正在准备下载…</button>
       <button data-page-node-id="pqDbOM234kID6ltAVxResh" class="soft" id="exportCopy" type="button"><!--pnid:xil3RZwloNoifaYpqF2PPl-->复制表格内容</button>
@@ -957,6 +957,128 @@
       '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">'+
       XLS_STYLES+'<Worksheet ss:Name="'+xesc(period)+'对账"><Table>'+cols+out.join('')+'</Table>'+freeze+'</Worksheet></Workbook>';
   }
+  /* ========== 真正的 XLSX 导出：不依赖外部库，兼容手机 WPS / Excel ========== */
+  function buildXlsx(period,data){
+    function esc(v){return String(v==null?'':v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');}
+    function col(n){var out='';while(n){var r=(n-1)%26;out=String.fromCharCode(65+r)+out;n=Math.floor((n-1)/26);}return out;}
+    function txt(ref,value,style){return '<c r="'+ref+'" s="'+style+'" t="inlineStr"><is><t xml:space="preserve">'+esc(value)+'</t></is></c>';}
+    function num(ref,value,style){var n=Number(value);if(!Number.isFinite(n))n=0;return '<c r="'+ref+'" s="'+style+'"><v>'+n+'</v></c>';}
+    function row(n,cells,height){return '<row r="'+n+'" ht="'+height+'" customHeight="1">'+cells.join('')+'</row>';}
+    var rows=[],ri=0;
+    var summary='共 '+data.sum.orders+' 个订单 / '+data.sum.count+' 笔明细  |  可报销 ¥'+money(data.sum.reimb)+'  |  自付 ¥'+money(data.sum.self)+'  |  待确认归属 ¥'+money(data.sum.total-data.sum.reimb-data.sum.self)+'  |  总支出 ¥'+money(data.sum.total);
+    rows.push(row(1,[txt('A1','🚚 货拉拉财务对账表 · '+period+'（按'+periodLabel()+'整理）',1)],40));
+    rows.push(row(2,[txt('A2',summary,2)],30));
+    var headers=['订单号','支付日期','起点','终点','车型','费用类型','金额(元)','支付方式','是否报销','对账状态','备注'];
+    rows.push(row(3,headers.map(function(h,i){return txt(col(i+1)+'3',h,3);}),28));
+    data.list.forEach(function(g){
+      g.items.forEach(function(r){
+        ri++;var n=ri+3,base=ri%2?4:5,rb=otext('是否报销',r['是否报销']),rbStyle=rb==='报销'?7:(rb==='自付'?8:base);
+        var st=otext('对账状态',r['对账状态']),stStyle={'待发财务':9,'已发财务':10,'已核对':11}[st]||base;
+        var cells=[
+          txt('A'+n,r['订单号']||'',base),
+          txt('B'+n,String(r['支付日期']||'').slice(0,10),base),
+          txt('C'+n,r['起点']||'',base),
+          txt('D'+n,r['终点']||'',base),
+          txt('E'+n,otext('车型',r['车型']),base),
+          txt('F'+n,otext('费用类型',r['费用类型']),base),
+          num('G'+n,r['金额'],ri%2?6:15),
+          txt('H'+n,otext('支付方式',r['支付方式']),base),
+          txt('I'+n,rb||'待补全',rbStyle),
+          txt('J'+n,st,stStyle),
+          txt('K'+n,r['备注']||'',base)
+        ];
+        rows.push(row(n,cells,25));
+      });
+      ri++;var sn=ri+3;
+      rows.push(row(sn,[
+        txt('A'+sn,'【订单小计】'+g.key,12),txt('B'+sn,'',12),txt('C'+sn,'',12),txt('D'+sn,'',12),txt('E'+sn,'',12),
+        txt('F'+sn,'可报销',12),num('G'+sn,g.reimb,15),txt('H'+sn,'自付',12),num('I'+sn,g.self,15),txt('J'+sn,'总扣款',12),num('K'+sn,g.total,15)
+      ],25));
+    });
+    ri++;var gn=ri+3;
+    rows.push(row(gn,[
+      txt('A'+gn,'【'+periodLabel()+'合计】','13'),txt('B'+gn,'',13),txt('C'+gn,'',13),txt('D'+gn,'',13),txt('E'+gn,'',13),
+      txt('F'+gn,'可报销',13),num('G'+gn,data.sum.reimb,14),txt('H'+gn,'自付',13),num('I'+gn,data.sum.self,14),txt('J'+gn,'总支出',13),num('K'+gn,data.sum.total,14)
+    ],34));
+    var widths=[22,14,28,28,12,14,15,15,14,14,32];
+    var cols=widths.map(function(w,i){return '<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>';}).join('');
+    var sheetName=(String(period||'对账').replace(/[:\\\/?*\[\]]/g,'').slice(0,25)+'对账').slice(0,31);
+    var sheet='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+      '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="3" topLeftCell="A4" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="21"/><cols>'+cols+'</cols><sheetData>'+rows.join('')+'</sheetData><mergeCells count="2"><mergeCell ref="A1:K1"/><mergeCell ref="A2:K2"/></mergeCells><pageMargins left="0.3" right="0.3" top="0.5" bottom="0.5" header="0.2" footer="0.2"/></worksheet>';
+    var styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+      '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+
+      '<numFmts count="1"><numFmt numFmtId="164" formatCode="&quot;¥&quot;#,##0.00"/></numFmts>'+
+      '<fonts count="13">'+
+      '<font><sz val="11"/><name val="微软雅黑"/><color rgb="FF333333"/></font>'+
+      '<font><b/><sz val="18"/><name val="微软雅黑"/><color rgb="FFFFFFFF"/></font>'+
+      '<font><sz val="11"/><name val="微软雅黑"/><color rgb="FF7A3B00"/></font>'+
+      '<font><b/><sz val="11"/><name val="微软雅黑"/><color rgb="FFFFFFFF"/></font>'+
+      '<font><sz val="11"/><name val="微软雅黑"/><color rgb="FF333333"/></font>'+
+      '<font><b/><sz val="11"/><name val="微软雅黑"/><color rgb="FFC2410C"/></font>'+
+      '<font><b/><sz val="11"/><name val="微软雅黑"/><color rgb="FF15803D"/></font>'+
+      '<font><b/><sz val="11"/><name val="微软雅黑"/><color rgb="FFDC2626"/></font>'+
+      '<font><b/><sz val="11"/><name val="微软雅黑"/><color rgb="FFB45309"/></font>'+
+      '<font><b/><sz val="11"/><name val="微软雅黑"/><color rgb="FF1D4ED8"/></font>'+
+      '<font><b/><sz val="11"/><name val="微软雅黑"/><color rgb="FF15803D"/></font>'+
+      '<font><b/><sz val="11"/><name val="微软雅黑"/><color rgb="FF7A3B00"/></font>'+
+      '<font><b/><sz val="13"/><name val="微软雅黑"/><color rgb="FFFFFFFF"/></font>'+
+      '</fonts>'+
+      '<fills count="11"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+
+      '<fill><patternFill patternType="solid"><fgColor rgb="FFFF6A00"/><bgColor indexed="64"/></patternFill></fill>'+
+      '<fill><patternFill patternType="solid"><fgColor rgb="FFFFE8D6"/><bgColor indexed="64"/></patternFill></fill>'+
+      '<fill><patternFill patternType="solid"><fgColor rgb="FFFF8A2B"/><bgColor indexed="64"/></patternFill></fill>'+
+      '<fill><patternFill patternType="solid"><fgColor rgb="FFFFFFFF"/><bgColor indexed="64"/></patternFill></fill>'+
+      '<fill><patternFill patternType="solid"><fgColor rgb="FFFFF7F1"/><bgColor indexed="64"/></patternFill></fill>'+
+      '<fill><patternFill patternType="solid"><fgColor rgb="FFFEF3C7"/><bgColor indexed="64"/></patternFill></fill>'+
+      '<fill><patternFill patternType="solid"><fgColor rgb="FFDBEAFE"/><bgColor indexed="64"/></patternFill></fill>'+
+      '<fill><patternFill patternType="solid"><fgColor rgb="FFDCFCE7"/><bgColor indexed="64"/></patternFill></fill>'+
+      '<fill><patternFill patternType="solid"><fgColor rgb="FFFFEDD5"/><bgColor indexed="64"/></patternFill></fill></fills>'+
+      '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top/><bottom style="thin"><color rgb="FFF0E6DE"/></bottom><diagonal/></border></borders>'+
+      '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'+
+      '<cellXfs count="16">'+
+      '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'+
+      '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'+
+      '<xf numFmtId="0" fontId="2" fillId="3" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'+
+      '<xf numFmtId="0" fontId="3" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'+
+      '<xf numFmtId="0" fontId="4" fillId="5" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>'+
+      '<xf numFmtId="0" fontId="4" fillId="6" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>'+
+      '<xf numFmtId="164" fontId="5" fillId="5" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>'+
+      '<xf numFmtId="0" fontId="6" fillId="5" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'+
+      '<xf numFmtId="0" fontId="7" fillId="5" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'+
+      '<xf numFmtId="0" fontId="8" fillId="7" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'+
+      '<xf numFmtId="0" fontId="9" fillId="8" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'+
+      '<xf numFmtId="0" fontId="10" fillId="9" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'+
+      '<xf numFmtId="0" fontId="11" fillId="10" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'+
+      '<xf numFmtId="0" fontId="12" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>'+
+      '<xf numFmtId="164" fontId="12" fillId="2" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>'+
+      '<xf numFmtId="164" fontId="5" fillId="10" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>'+
+      '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+    var workbook='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="'+esc(sheetName)+'" sheetId="1" r:id="rId1"/></sheets></workbook>';
+    var files=[
+      ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+      ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+      ['xl/workbook.xml',workbook],
+      ['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+      ['xl/worksheets/sheet1.xml',sheet],
+      ['xl/styles.xml',styles]
+    ];
+    function utf8(v){if(window.TextEncoder)return new TextEncoder().encode(v);var b=unescape(encodeURIComponent(v)),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
+    var crcTable=[];for(var q=0;q<256;q++){var c=q;for(var j=0;j<8;j++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);crcTable[q]=c>>>0;}
+    function crc32(a){var c=0xFFFFFFFF;for(var i=0;i<a.length;i++)c=crcTable[(c^a[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+    var locals=[],centrals=[],offset=0;
+    files.forEach(function(entry){
+      var name=utf8(entry[0]),body=utf8(entry[1]),crc=crc32(body),local=new Uint8Array(30+name.length+body.length),lv=new DataView(local.buffer);
+      lv.setUint32(0,0x04034b50,true);lv.setUint16(4,20,true);lv.setUint16(6,0,true);lv.setUint16(8,0,true);lv.setUint16(10,0,true);lv.setUint16(12,0x0021,true);
+      lv.setUint32(14,crc,true);lv.setUint32(18,body.length,true);lv.setUint32(22,body.length,true);lv.setUint16(26,name.length,true);lv.setUint16(28,0,true);local.set(name,30);local.set(body,30+name.length);locals.push(local);
+      var central=new Uint8Array(46+name.length),cv=new DataView(central.buffer);
+      cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(8,0,true);cv.setUint16(10,0,true);cv.setUint16(12,0,true);cv.setUint16(14,0x0021,true);
+      cv.setUint32(16,crc,true);cv.setUint32(20,body.length,true);cv.setUint32(24,body.length,true);cv.setUint16(28,name.length,true);cv.setUint16(30,0,true);cv.setUint16(32,0,true);cv.setUint16(34,0,true);cv.setUint16(36,0,true);cv.setUint32(38,0,true);cv.setUint32(42,offset,true);central.set(name,46);centrals.push(central);
+      offset+=local.length;
+    });
+    var centralSize=centrals.reduce(function(a,b){return a+b.length;},0),end=new Uint8Array(22),ev=new DataView(end.buffer);
+    ev.setUint32(0,0x06054b50,true);ev.setUint16(4,0,true);ev.setUint16(6,0,true);ev.setUint16(8,files.length,true);ev.setUint16(10,files.length,true);ev.setUint32(12,centralSize,true);ev.setUint32(16,offset,true);ev.setUint16(20,0,true);
+    return new Blob(locals.concat(centrals).concat([end]),{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  }
   // 复制文本到剪贴板（App 内兼容：优先 Clipboard API，回退 textarea+execCommand）
   function copyText(text,cb){
     var done=function(ok){cb(ok);};
@@ -991,16 +1113,16 @@
     var period=res.title,data=res.data;
     if(!data.rows.length){toast('该'+periodLabel()+'暂无记录');return;}
     var csvText=buildCsvText(period,data);
-    var xlsText=buildStyledXls(period,data);
+    var xlsText=buildXlsx(period,data);
     var modeTag=periodMode==='range'?'_按区间':(periodMode==='day'?'_按日':'_按月');
     var fname='货拉拉对账_'+period.replace(/\s*~\s*/g,'_至_')+modeTag+'.xls';
     exportCtx={url:'',name:fname,csv:csvText};
     // 弹窗展示：文本框放去掉 BOM 的纯文本，方便复制兜底
     document.getElementById('exportTitle').textContent=period+' · 美化表格已生成';
     document.getElementById('exportText').value=csvText.replace(/^\ufeff/,'');
-    document.getElementById('exportHint').textContent='下载 .xls（带颜色/边框/列宽的 Excel，WPS 可直接打开）；若下载没反应，可复制下方内容粘贴到 WPS。';
+    document.getElementById('exportHint').textContent='下载真正的 .xlsx Excel 文件（带颜色、边框、列宽和金额格式）；若下载没反应，可复制下方内容粘贴到 WPS。';
     document.getElementById('exportMask').hidden=false;
-    prepareDownload(xlsText,fname,'application/vnd.ms-excel',document.getElementById('exportDownload'));
+    prepareDownload(xlsText,fname,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',document.getElementById('exportDownload'));
   });
   // 下载按钮：跳转到真实 https 下载链接（App 内可正常打开/保存）
   document.getElementById('exportDownload').addEventListener('click',function(){
@@ -2049,6 +2171,7 @@
   [['instantPay','pay'],['instantReimb','reimb'],['instantType','type']].forEach(pair=>{$i(pair[0]).onfocus=instantSettings;$i(pair[0]).onchange=function(){var v=this.value;instantRows.forEach(r=>{if(!r.saved&&!r[pair[1]]){r[pair[1]]=v;r.verified=false;if(r.type==='高速费')r.reimb='自付';}});instantRender();};});
   function sourceList(){var el=$i('instantSource');el.replaceChildren();instantFiles.forEach((x,i)=>el.appendChild(new Option(x.file.name+' · '+(i+1),String(i))));el.value=String(instantFiles.length-1);$i('instantRaw').value=instantFiles.length?instantFiles[instantFiles.length-1].text:'';}
   $i('instantSource').onchange=function(){var x=instantFiles[Number(this.value)];if(x)$i('instantRaw').value=x.text;};
+  $i('instantAddMore').addEventListener('click',function(){if(instantBusy){instantStatus('正在识别当前图片，请稍候再添加');return;}$i('instantInput').click();});
   function instantOCRScore(rows){if(rows.some(r=>r.detail))return 200000+rows.filter(r=>r.detail&&r.date&&r.time&&r.merchantCertain&&r.debitCertain&&!r.amountUncertain).length*10000+rows.filter(r=>r.detail&&r.transactionId).length*100+rows.filter(r=>r.date&&r.time).length*20;return rows.length*1000+rows.filter(r=>r.date||r.md).length*20+rows.filter(r=>r.time).length*20+rows.filter(r=>r.merchantCertain).length*8+rows.filter(r=>r.debitCertain).length*5;}
   if(!$i('instantYear').value)$i('instantYear').value=String(new Date().getFullYear());
   $i('instantInput').addEventListener('change',async function(){var fs=Array.from(this.files||[]);this.value='';if(instantBusy||!fs.length)return;instantSettings();instantBusy=true;instantRender();var report=[];try{await instantLoad();instantWorker=await Tesseract.createWorker(['chi_sim','eng'],1,{logger:m=>{if(m.status==='recognizing text')instantStatus('正在识别 '+Math.round(m.progress*100)+'%');}});await instantWorker.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'});
@@ -2077,7 +2200,7 @@
       else report.push(f.name+'：识别 '+n+' 笔候选（可一次核对后批量保存）');
     }catch(e){report.push(f.name+'：识别失败/部分完成 '+e.message);}}
     try{instantOld=await instantStrictRows();}catch(e){report.push('台账查重失败，禁止自动保存：'+e.message);}
-  }catch(e){report.push(e.message||String(e));}finally{if(instantWorker){try{await instantWorker.terminate();}catch(e){}instantWorker=null;}instantBusy=false;instantRender();instantStatus(report.join('；')||'未识别到记录');}if(instantRows.some(r=>!r.saved&&!r.mergedInto)){$i('instantBatchBar').scrollIntoView({block:'nearest'});}});
+  }catch(e){report.push(e.message||String(e));}finally{if(instantWorker){try{await instantWorker.terminate();}catch(e){}instantWorker=null;}instantBusy=false;instantRender();instantStatus((report.join('；')||'未识别到记录')+'；累计已添加 '+instantFiles.length+' 张截图，可继续添加后统一核对。');}if(instantRows.some(r=>!r.saved&&!r.mergedInto)){$i('instantBatchBar').scrollIntoView({block:'nearest'});}});
   $i('instantManualCandidate').onclick=function(){if(instantBusy)return;var x=instantFiles[Number($i('instantSource').value)];if(!x){instantStatus('请先上传截图');return;}instantRows.push({kind:'payment',date:'',time:'',amount:'',dateUncertain:true,amountUncertain:false,verified:false,files:[x.file],file:x.file,rawExtract:x.text,note:'手动补充；请核对原图'});$i('instantExceptions').open=true;instantRender();};
   $i('instantReparse').onclick=function(){if(instantBusy||!instantFiles.length)return;var x=instantFiles[Number($i('instantSource').value)];if(!x)return;var f=x.file;if(instantRows.some(r=>r.files.includes(f)&&(r.saved||r.mergedInto||r.kind==='merged'))){instantStatus('此图已合并或部分入账，禁止重解析；请核对现有候选');return;}instantRows=instantRows.filter(r=>r.file!==f);x.text=$i('instantRaw').value;var n=instantAddRows(x.text,f,$i('instantMode').value);instantRender();instantStatus('从校正文字提取 '+n+' 笔。请核对。');};
 
